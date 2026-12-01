@@ -18,12 +18,12 @@ The scanner stopped working after the printer's internals were opened. Printing 
 
 ## Diagnosis
 
-| Check | Result |
-|-------|--------|
-| Nozzle check pattern | Clean, print head fine |
-| Waste ink pad | Recently replaced, ruled out |
-| Epson Scan 2 installed and printer detected over USB | Yes |
-| Scan bar movement on startup | Lit but did not move |
+| Check                                                | Result                       |
+| ---------------------------------------------------- | ---------------------------- |
+| Nozzle check pattern                                 | Clean, print head fine       |
+| Waste ink pad                                        | Recently replaced, ruled out |
+| Epson Scan 2 installed and printer detected over USB | Yes                          |
+| Scan bar movement on startup                         | Lit but did not move         |
 
 Since the software detected the scanner but the hardware did not respond, the fault was mechanical or a connection issue, not a driver problem. `E425-B301` indicates the scanner unit is not communicating with the main board.
 
@@ -47,9 +47,9 @@ Opening the printer's internals loosened or partially unseated the flat ribbon c
 
 ## Quick Troubleshooting Checklist
 
-- [ ] Power-cycle the printer (unplug for 1 minute).
-- [ ] Check that the scan bar moves at startup.
-- [ ] Slide the carriage by hand (power off) to check for obstruction.
-- [ ] Reseat scanner ribbon and motor cables.
-- [ ] Try a different USB port or cable, connected directly to the PC.
-- [ ] Reinstall Epson Scan 2 and confirm the WIA service is running.
+- [X] Power-cycle the printer (unplug for 1 minute).
+- [X] Check that the scan bar moves at startup.
+- [X] Slide the carriage by hand (power off) to check for obstruction.
+- [X] Reseat scanner ribbon and motor cables.
+- [X] Try a different USB port or cable, connected directly to the PC.
+- [X] Reinstall Epson Scan 2 and confirm the WIA service is running.
