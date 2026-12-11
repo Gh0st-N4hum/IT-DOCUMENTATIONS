@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# PyInstaller
+*.spec
+dist/
+build/
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# Data / user config (don't commit personal macro profiles or logs)
+data/profiles/*.json
+data/profiles/*.bak
+data/logs/
+*.log
+
+# Keep the profiles folder itself
+!data/profiles/.gitkeep
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# portable flag (user-specific)
+portable.flag
