@@ -63,18 +63,20 @@ def nav_icon(name: str, off_color: str, on_color: str) -> QIcon:
     return icon
 
 
-def app_icon(status_color: str | None = None) -> QIcon:
-    def draw(p):
-        p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor("#4c8dff"))
-        p.drawRoundedRect(2, 2, 60, 60, 14, 14)
-        p.setBrush(QColor("#ffffff"))
-        p.drawPolygon(QPolygonF([QPointF(x * 0.78 + 8, y * 0.78 + 6) for x, y in _CURSOR]))
-        if status_color:
-            p.setBrush(QColor(status_color))
-            p.setPen(QPen(QColor("#0e1014"), 4))
-            p.drawEllipse(QPointF(50, 50), 10, 10)
+def _resource(rel: str) -> str:
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+    return str(base / rel)
 
-    icon = QIcon()
-    icon.addPixmap(_canvas(draw, "#000000"))
-    return icon
+
+def app_icon(status_color: str | None = None) -> QIcon:
+    pm = QPixmap(_resource("assets/icons/app.png")).scaled(
+        64, 64, Qt.AspectRatioMode.KeepAspectRatio,
+        Qt.TransformationMode.SmoothTransformation)
+    if status_color:
+        p = QPainter(pm)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setBrush(QColor(status_color))
+        p.setPen(QPen(QColor("#0e1014"), 4))
+        p.drawEllipse(QPointF(50, 50), 10, 10)
+        p.end()
+    return QIcon(pm)
